@@ -1,0 +1,12 @@
+[
+  {
+    "id": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "email": "mario.rossi@example.com",
+    "firstName": "Mario",
+    "lastName": "Rossi",
+    "phone": "+393331234567",
+    "isActive": true,
+    "createdAt": "2026-11-28T19:19:56.823Z",
+    "updatedAt": "2026-11-28T19:19:56.823Z"
+  }
+]

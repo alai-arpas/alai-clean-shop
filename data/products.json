@@ -1,0 +1,15 @@
+[
+  {
+    "id": "8f8f39a1-a5ae-44dc-bb1f-a1757e6bebc1",
+    "name": "Clean Architecture Book",
+    "description": "Hardcover",
+    "sku": "BOOK-001",
+    "priceAmount": 4550,
+    "priceCurrency": "EUR",
+    "stock": 20,
+    "isActive": true,
+    "lowStockThreshold": 5,
+    "createdAt": "2026-11-28T19:19:56.904Z",
+    "updatedAt": "2026-11-28T19:19:56.904Z"
+  }
+]

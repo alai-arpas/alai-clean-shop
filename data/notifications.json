@@ -1,0 +1,37 @@
+[
+  {
+    "recipientId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "recipientEmail": "mario.rossi@example.com",
+    "subject": "Welcome",
+    "message": "Welcome to Clean Shop, Mario! Your account has been created.",
+    "sentAt": "2026-11-28T19:19:56.827Z"
+  },
+  {
+    "recipientId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "recipientEmail": "mario.rossi@example.com",
+    "subject": "Order Confirmation",
+    "message": "Your Clean Shop order dcf8a74d-1ac6-4a99-afd2-d05684418185 has been confirmed. Thank you for your purchase!",
+    "sentAt": "2026-11-28T19:19:56.990Z"
+  },
+  {
+    "recipientId": "admin",
+    "recipientEmail": "admin@mock.local",
+    "subject": "Order Ready to Ship",
+    "message": "Order dcf8a74d-1ac6-4a99-afd2-d05684418185 has been paid and is ready for shipment.\nShip to: Via Roma 10, Milano, MI 20121, IT",
+    "sentAt": "2026-11-28T19:19:57.164Z"
+  },
+  {
+    "recipientId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "recipientEmail": "mario.rossi@example.com",
+    "subject": "Order Shipped",
+    "message": "Your Clean Shop order dcf8a74d-1ac6-4a99-afd2-d05684418185 has been shipped. Your tracking number is TRK-999-IT",
+    "sentAt": "2026-11-28T19:19:58.249Z"
+  },
+  {
+    "recipientId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "recipientEmail": "mario.rossi@example.com",
+    "subject": "Order Delivered",
+    "message": "Your Clean Shop order dcf8a74d-1ac6-4a99-afd2-d05684418185 has been delivered.",
+    "sentAt": "2026-11-28T19:19:58.265Z"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "10fec8f5-3cbb-4e60-bf3c-4614d554252c",
+    "orderId": "dcf8a74d-1ac6-4a99-afd2-d05684418185",
+    "amount": 8600,
+    "currency": "EUR",
+    "status": "succeeded",
+    "gatewayTransactionId": "pi_mock_12345",
+    "createdAt": "2026-11-28T19:19:57.078Z",
+    "updatedAt": "2026-11-28T19:19:57.158Z"
+  }
+]

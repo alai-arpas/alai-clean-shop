@@ -7,6 +7,7 @@ import { CommandHandlers } from './application';
 import { QueryHandlers } from './application/queries/handlers';
 import { ConfigService } from '@nestjs/config';
 import { MongoProductRepository } from './infrastructure/adapters/mongo-product.repository';
+import { JsonProductRepository } from './infrastructure/adapters/json-product.repository';
 
 @Module({
   imports: [CqrsModule],
@@ -17,18 +18,33 @@ import { MongoProductRepository } from './infrastructure/adapters/mongo-product.
     ...QueryHandlers,
     DrizzleProductRepository,
     MongoProductRepository,
+    JsonProductRepository,
     {
       provide: PRODUCT_REPOSITORY,
       useFactory: (
         configService: ConfigService,
         mongoRepo: MongoProductRepository,
         drizzleRepo: DrizzleProductRepository,
+        jsonRepo: JsonProductRepository,
       ) => {
-        return configService.get('DATABASE') === 'mongodb'
-          ? mongoRepo
-          : drizzleRepo;
+        const database = configService.get<string>('DATABASE');
+        if (database === 'mongodb') {
+          return mongoRepo;
+        }
+        if (
+          database !== 'json' &&
+          Boolean(configService.get<string>('POSTGRES_DATABASE_URL'))
+        ) {
+          return drizzleRepo;
+        }
+        return jsonRepo;
       },
-      inject: [ConfigService, MongoProductRepository, DrizzleProductRepository],
+      inject: [
+        ConfigService,
+        MongoProductRepository,
+        DrizzleProductRepository,
+        JsonProductRepository,
+      ],
     },
   ],
 })

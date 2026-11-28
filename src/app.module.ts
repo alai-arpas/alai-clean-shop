@@ -7,6 +7,7 @@ import { ProductModule } from './product/product.module';
 import { CustomerModule } from './customers/customer.module';
 import { OrderModule } from './order/order.module';
 import { PaymentModule } from './payment/payment.module';
+import { PlaygroundController } from './shared/presentation/playground.controller';
 
 @Module({
   imports: [
@@ -19,7 +20,7 @@ import { PaymentModule } from './payment/payment.module';
     MongoModule,
     DrizzleModule,
   ],
-  controllers: [],
+  controllers: [PlaygroundController],
   providers: [],
 })
 export class AppModule {}

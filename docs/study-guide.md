@@ -179,4 +179,4 @@ Quando vorrai mettere le mani sul codice per consolidare ciò che hai studiato, 
 
 ---
 
-> Torna all'indice principale: [`docs/README.md`](./README.md)
+> Torna all'indice principale: [`docs/README.md`](./README.md) · Mappa Concetti → File & Laboratorio Playground: [`docs/study/05-mappa-concetti-e-laboratorio.md`](./study/05-mappa-concetti-e-laboratorio.md)

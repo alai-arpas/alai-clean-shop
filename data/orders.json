@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dcf8a74d-1ac6-4a99-afd2-d05684418185",
+    "customerId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "status": "delivered",
+    "totalAmount": 8600,
+    "totalCurrency": "EUR",
+    "shippingAddress": {
+      "street": "Via Roma 10",
+      "city": "Milano",
+      "state": "MI",
+      "zipCode": "20121",
+      "country": "IT"
+    },
+    "trackingNumber": "TRK-999-IT",
+    "notes": null,
+    "items": [
+      {
+        "id": "c0cecf69-4626-4199-a1af-c4ef2142c3ff",
+        "productId": "8f8f39a1-a5ae-44dc-bb1f-a1757e6bebc1",
+        "productName": "Clean Architecture Book",
+        "unitPriceAmount": 4550,
+        "unitPriceCurrency": "EUR",
+        "quantity": 2,
+        "discountAmount": 500,
+        "discountCurrency": "EUR"
+      }
+    ],
+    "createdAt": "2026-11-28T19:19:56.987Z",
+    "updatedAt": "2026-11-28T19:19:58.263Z"
+  }
+]
