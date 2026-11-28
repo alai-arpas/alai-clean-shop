@@ -15,7 +15,18 @@ La documentazione segue il **[Modello C4](https://c4model.com/)** (Context → C
 | **C4 — Livello 3** | [`c4-3-components.md`](./c4-3-components.md) | **Components & Bounded Contexts**: i 4 moduli (`Customer`, `Product`, `Order`, `Payment`), `Shared Kernel`, Ports & Adapters, Anti-Corruption Layer (ACL) e Saga. |
 | **C4 — Livello 4** | [`c4-4-code-and-domain.md`](./c4-4-code-and-domain.md) | **Code & DDD Building Blocks**: Class Diagram del dominio, Value Objects, macchine a stati (`OrderStatus`, `PaymentStatus`), pipeline eccezioni e persistence mapping. |
 | **Flussi & ADR** | [`flows-and-adr.md`](./flows-and-adr.md) | **Sequence Diagram End-to-End & ADR**: tracciamento completo Write/Read/Webhook/Saga e osservazioni critiche da Senior Architect. |
-| **Percorso di Studio** | [`study-guide.md`](./study-guide.md) | **Guida Didattica (TS, NestJS, DDD, Clean Arch)**: ordine consigliato di lettura dei file, concetti chiave spiegati sul codice reale ed esercizi pratici graduati. |
+| **Percorso di Studio** | [`study-guide.md`](./study-guide.md) | **Guida Didattica & Esercizi**: ordine consigliato di lettura dei moduli ed esercizi pratici graduati. |
+
+### Schede Essenziali di Studio (`docs/study/`)
+
+Guide sintetiche con **solo le basi necessarie** per capire il codice del repository + link alla documentazione ufficiale per approfondire:
+
+| Argomento | File | Focus |
+| :--- | :--- | :--- |
+| **TypeScript** | [`study/01-typescript-essentials.md`](./study/01-typescript-essentials.md) | `readonly`, `private constructor`, Union/`Record`, Generics, `Symbol` vs `interface`, `typeof`, Decoratori. |
+| **NestJS** | [`study/02-nestjs-essentials.md`](./study/02-nestjs-essentials.md) | Bootstrap (`main.ts`), `@Module`, DI (`useClass`/`useFactory`), Pipes/DTO, Exception Filters, `@nestjs/cqrs` + RxJS Saga. |
+| **DDD** | [`study/03-ddd-essentials.md`](./study/03-ddd-essentials.md) | Bounded Context, Ubiquitous Language, ACL, Value Objects, Entity vs Aggregate Root, `reconstitute()`, Domain Events. |
+| **Clean Architecture & CQRS** | [`study/04-clean-architecture-essentials.md`](./study/04-clean-architecture-essentials.md) | Dependency Rule, 4 Layer, Ports & Adapters, Persistence Ignorance, DTO mapping, CQRS e compromessi reali. |
 
 ---
 
