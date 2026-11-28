@@ -1,5 +1,7 @@
 # Clean Shop — Documentazione Architetturale (Modello C4)
 
+**Navigazione:** **Indice** · [C4-1 Context](./c4-1-context.md) · [C4-2 Container](./c4-2-container.md) · [C4-3 Components](./c4-3-components.md) · [C4-4 Code](./c4-4-code-and-domain.md) · [Flussi & ADR](./flows-and-adr.md) · [Guida Studio](./study-guide.md) · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md)
+
 Benvenuto nella documentazione tecnica di **Clean Shop**, un'applicazione backend e-commerce costruita in **NestJS** applicando **Clean Architecture (Hexagonal / Ports & Adapters)**, **Domain-Driven Design (DDD)**, **CQRS** e orchestrazione **Event-Driven (Saga)** secondo l'impostazione didattica del corso di Michael Guay.
 
 La documentazione segue il **[Modello C4](https://c4model.com/)** (Context → Container → Component → Code), arricchita da **Sequence Diagram**, **State Machine**, **ER Diagram** e un registro delle **Decisioni Architetturali (ADR)** con analisi critica dei trade-off reali presenti nel codebase.
@@ -17,7 +19,7 @@ La documentazione segue il **[Modello C4](https://c4model.com/)** (Context → C
 | **Flussi & ADR** | [`flows-and-adr.md`](./flows-and-adr.md) | **Sequence Diagram End-to-End & ADR**: tracciamento completo Write/Read/Webhook/Saga e osservazioni critiche da Senior Architect. |
 | **Percorso di Studio** | [`study-guide.md`](./study-guide.md) | **Guida Didattica & Esercizi**: ordine consigliato di lettura dei moduli ed esercizi pratici graduati. |
 
-### Schede Essenziali di Studio (`docs/study/`)
+### Schede Essenziali di Studio ([`docs/study/`](./study))
 
 Guide sintetiche con **solo le basi necessarie** per capire il codice del repository + link alla documentazione ufficiale per approfondire:
 
@@ -35,11 +37,11 @@ Guide sintetiche con **solo le basi necessarie** per capire il codice del reposi
 
 | Bounded Context | Cartella | Aggregate Root | Responsabilità principale | Persistenza |
 | :--- | :--- | :--- | :--- | :--- |
-| **Customers** | `src/customers/` | `Customer` | Anagrafica clienti, validazione email, invio notifiche di benvenuto e servizio notifiche esportato. | PostgreSQL (Drizzle) |
-| **Product** | `src/product/` | `Product` | Catalogo prodotti, SKU univoci, prezzi, giacenze e filtri di ricerca. | PostgreSQL (Drizzle) **o** MongoDB (switch a runtime via `DATABASE`) |
-| **Order** | `src/order/` | `Order` (+ child `OrderItem`) | Ciclo di vita dell'ordine (`pending → confirmed → shipped → delivered / cancelled`), calcolo totali, validazione cross-context e orchestrazione fulfillment via Saga. | PostgreSQL (Drizzle, transazioni multi-tabella) |
-| **Payment** | `src/payment/` | `Payment` | Inizio sessioni di checkout Stripe, ricezione webhook firmati, gestione idempotente della conferma pagamento ed emissione `PaymentCompletedEvent`. | PostgreSQL (Drizzle) + Stripe API |
-| **Shared** | `src/shared/` | — | Shared Kernel (`Entity`, `AggregateRoot`, `UniqueId`, `Money`, eccezioni) e infrastruttura comune (`DrizzleModule`, `MongoModule`, Exception Filters globali). | Infrastruttura condivisa |
+| **Customers** | [`src/customers/`](../src/customers) | `Customer` | Anagrafica clienti, validazione email, invio notifiche di benvenuto e servizio notifiche esportato. | PostgreSQL (Drizzle) |
+| **Product** | [`src/product/`](../src/product) | `Product` | Catalogo prodotti, SKU univoci, prezzi, giacenze e filtri di ricerca. | PostgreSQL (Drizzle) **o** MongoDB (switch a runtime via `DATABASE`) |
+| **Order** | [`src/order/`](../src/order) | `Order` (+ child `OrderItem`) | Ciclo di vita dell'ordine (`pending → confirmed → shipped → delivered / cancelled`), calcolo totali, validazione cross-context e orchestrazione fulfillment via Saga. | PostgreSQL (Drizzle, transazioni multi-tabella) |
+| **Payment** | [`src/payment/`](../src/payment) | `Payment` | Inizio sessioni di checkout Stripe, ricezione webhook firmati, gestione idempotente della conferma pagamento ed emissione `PaymentCompletedEvent`. | PostgreSQL (Drizzle) + Stripe API |
+| **Shared** | [`src/shared/`](../src/shared) | — | Shared Kernel (`Entity`, `AggregateRoot`, `UniqueId`, `Money`, eccezioni) e infrastruttura comune (`DrizzleModule`, `MongoModule`, Exception Filters globali). | Infrastruttura condivisa |
 
 ---
 

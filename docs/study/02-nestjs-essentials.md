@@ -1,12 +1,14 @@
 # 02 — NestJS Essenziale per Capire Clean Shop
 
+**Navigazione:** [Indice](../README.md) · [C4-1 Context](../c4-1-context.md) · [C4-2 Container](../c4-2-container.md) · [C4-3 Components](../c4-3-components.md) · [C4-4 Code](../c4-4-code-and-domain.md) · [Flussi & ADR](../flows-and-adr.md) · [Guida Studio](../study-guide.md) · [01 TS](./01-typescript-essentials.md) · **02 NestJS** · [03 DDD](./03-ddd-essentials.md) · [04 Clean Arch](./04-clean-architecture-essentials.md) · [05 Mappa & Lab](./05-mappa-concetti-e-laboratorio.md)
+
 Questa scheda spiega **esattamente** i mattoni di NestJS usati in questo progetto e come si collegano tra loro, tralasciando ciò che il repository non utilizza (Guards, Interceptors, WebSockets, Microservices).
 
 ---
 
-## 1. Bootstrap dell'applicazione (`src/main.ts`)
+## 1. Bootstrap dell'applicazione ([`src/main.ts`](../../src/main.ts))
 
-`src/main.ts` è il punto di ingresso. Crea l'app Express gestita da NestJS partendo dal modulo radice `AppModule` e registra 3 configurazioni globali:
+[`src/main.ts`](../../src/main.ts) è il punto di ingresso. Crea l'app Express gestita da NestJS partendo dal modulo radice `AppModule` e registra 3 configurazioni globali:
 
 1. **`rawBody: true`**: dice a NestJS di conservare il body HTTP grezzo (Buffer) oltre al JSON parsato. Serve **solo** a `POST /payments/webhook` per verificare la firma crittografica di Stripe.
 2. **`app.useGlobalPipes(new ValidationPipe({ whitelist: true }))`**: valida automaticamente tutti i DTO in ingresso tramite `class-validator` e scarta qualsiasi campo JSON extra non dichiarato nel DTO.
@@ -18,9 +20,9 @@ Questa scheda spiega **esattamente** i mattoni di NestJS usati in questo progett
 
 ## 2. Moduli (`@Module`) e Incapsulamento
 
-In NestJS un'app è un albero di moduli che parte da `AppModule` (`src/app.module.ts`). Ogni modulo definisce 4 array:
+In NestJS un'app è un albero di moduli che parte da `AppModule` ([`src/app.module.ts`](../../src/app.module.ts)). Ogni modulo definisce 4 array:
 
-| Campo `@Module` | Significato | Esempio in `src/order/order.module.ts` |
+| Campo `@Module` | Significato | Esempio in [`src/order/order.module.ts`](../../src/order/order.module.ts) |
 | :--- | :--- | :--- |
 | **`imports`** | Altri moduli di cui vogliamo usare i provider esportati | `[CustomerModule, ProductModule]` |
 | **`controllers`** | Classi che espongono route HTTP | `[OrderController]` |
@@ -42,11 +44,15 @@ NestJS gestisce la creazione delle istanze e le "inietta" nei costruttori. Nel r
    providers: [OrderFulfillmentSaga] // classe decorata con @Injectable()
    ```
 2. **Custom Provider `useClass`** (collega un `Symbol` a una classe concreta):
+   📄 Apri il file: [`src/order/order.module.ts`](../../src/order/order.module.ts)
+
    ```ts
    // src/order/order.module.ts
    { provide: ORDER_REPOSITORY, useClass: DrizzleOrderRepository }
    ```
 3. **Custom Provider `useFactory`** (sceglie l'istanza a runtime usando altre dipendenze elencate in `inject`):
+   📄 Apri il file: [`src/product/product.module.ts`](../../src/product/product.module.ts)
+
    ```ts
    // src/product/product.module.ts
    {
@@ -95,12 +101,14 @@ Registrato globalmente in `AppModule` tramite `CqrsModule.forRoot()`, fornisce 4
 
 | Meccanismo | Decoratore / Classe | Dove lo vedi nel repo |
 | :--- | :--- | :--- |
-| **Command** (scrittura) | `@CommandHandler(PlaceOrderCommand)` + `commandBus.execute(...)` | `src/order/application/use-cases/place-order/` |
-| **Query** (lettura) | `@QueryHandler(GetOrderQuery)` + `queryBus.execute(...)` | `src/order/application/queries/handlers/get-order.handler.ts` |
-| **Domain Event** | `EventPublisher.mergeObjectContext(agg)` + `agg.commit()` → `@EventsHandler(OrderPlacedEvent)` | `place-order.handler.ts` → `order-placed.handler.ts` |
-| **Saga** (evento → comando) | `@Saga()` con stream RxJS `events$.pipe(ofType(...), map(...))` | `src/order/application/sagas/order-fulfillment.saga.ts` |
+| **Command** (scrittura) | `@CommandHandler(PlaceOrderCommand)` + `commandBus.execute(...)` | [`src/order/application/use-cases/place-order/`](../../src/order/application/use-cases/place-order) |
+| **Query** (lettura) | `@QueryHandler(GetOrderQuery)` + `queryBus.execute(...)` | [`src/order/application/queries/handlers/get-order.handler.ts`](../../src/order/application/queries/handlers/get-order.handler.ts) |
+| **Domain Event** | `EventPublisher.mergeObjectContext(agg)` + `agg.commit()` → `@EventsHandler(OrderPlacedEvent)` | [`place-order.handler.ts`](../../src/order/application/use-cases/place-order/place-order.handler.ts) → [`order-placed.handler.ts`](../../src/order/application/events/order-placed.handler.ts) |
+| **Saga** (evento → comando) | `@Saga()` con stream RxJS `events$.pipe(ofType(...), map(...))` | [`src/order/application/sagas/order-fulfillment.saga.ts`](../../src/order/application/sagas/order-fulfillment.saga.ts) |
 
 ### Come leggere la Saga in 3 righe (RxJS minimo)
+📄 Apri il file: [`src/order/application/sagas/order-fulfillment.saga.ts`](../../src/order/application/sagas/order-fulfillment.saga.ts)
+
 ```ts
 // src/order/application/sagas/order-fulfillment.saga.ts
 @Saga()

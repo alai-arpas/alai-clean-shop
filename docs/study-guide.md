@@ -1,5 +1,7 @@
 # Guida allo Studio — TypeScript, NestJS, DDD e Clean Architecture
 
+**Navigazione:** [Indice](./README.md) · [C4-1 Context](./c4-1-context.md) · [C4-2 Container](./c4-2-container.md) · [C4-3 Components](./c4-3-components.md) · [C4-4 Code](./c4-4-code-and-domain.md) · [Flussi & ADR](./flows-and-adr.md) · **Guida Studio** · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md)
+
 Questa guida trasforma il repository **Clean Shop** in un percorso di studio progressivo in **4 pilastri**. Ogni sezione ti indica **quali file leggere in ordine** (anche comodamente da iPad), **cosa osservare** e **perché** è scritto così, fino a una serie di **esercizi pratici graduati** da svolgere quando tornerai al computer.
 
 ---
@@ -16,11 +18,11 @@ flowchart LR
     S4 --> S5["5. PaymentModule + Saga<br/>(Webhook + Event-Driven)"]
 ```
 
-1. **`src/shared/domain/`** — zero NestJS (tranne il wrapper `AggregateRoot`): impari i mattoni TypeScript del DDD.
-2. **`src/product/`** — il modulo più lineare: impari il flusso `Controller → Command/Query → Handler → Repository` e lo scambio tra Postgres e MongoDB.
-3. **`src/customers/`** — introduce il primo Domain Event (`CustomerRegisteredEvent`) e il `NotificationPort`.
-4. **`src/order/`** — il cuore del DDD: Aggregate Root con entità figlia (`OrderItem`), macchina a stati (`OrderStatus`), ACL cross-modulo (`CustomerAdapter`, `ProductAdapter`) e transazioni SQL.
-5. **`src/payment/` + `OrderFulfillmentSaga`** — integrazione esterna (Stripe Webhook, `rawBody`), idempotenza e coordinamento asincrono tra Bounded Context.
+1. **[`src/shared/domain/`](../src/shared/domain)** — zero NestJS (tranne il wrapper `AggregateRoot`): impari i mattoni TypeScript del DDD.
+2. **[`src/product/`](../src/product)** — il modulo più lineare: impari il flusso `Controller → Command/Query → Handler → Repository` e lo scambio tra Postgres e MongoDB.
+3. **[`src/customers/`](../src/customers)** — introduce il primo Domain Event (`CustomerRegisteredEvent`) e il `NotificationPort`.
+4. **[`src/order/`](../src/order)** — il cuore del DDD: Aggregate Root con entità figlia (`OrderItem`), macchina a stati (`OrderStatus`), ACL cross-modulo (`CustomerAdapter`, `ProductAdapter`) e transazioni SQL.
+5. **[`src/payment/`](../src/payment) + `OrderFulfillmentSaga`** — integrazione esterna (Stripe Webhook, `rawBody`), idempotenza e coordinamento asincrono tra Bounded Context.
 
 ---
 
@@ -32,12 +34,12 @@ Molti corsi insegnano TypeScript come "JavaScript con i tipi". Qui invece vedi c
 
 | Concetto TypeScript | File da leggere | Cosa imparare |
 | :--- | :--- | :--- |
-| **`private constructor` + Factory statiche** | `src/customers/domain/value-objects/email.vo.ts`<br>`src/shared/domain/value-objects/money.vo.ts` | Impedisce di creare un `Email` o un `Money` invalido con `new`. L'unico ingresso è `Email.create(...)` o `Money.create(...)`: se hai l'oggetto in mano, **sai per certo che è valido**. |
-| **`readonly` e `ReadonlyArray<T>`** | `src/order/domain/entities/order.entity.ts` (righe 27-35, 113) | `get items(): ReadonlyArray<OrderItem>` impedisce al codice esterno di fare `order.items.push(...)` scavalcando le regole dell'aggregato. |
-| **Generics con vincolo (`extends`)** | `src/shared/domain/entity.ts`<br>`src/order/domain/entities/order-item.entity.ts` | `Entity<T extends UniqueId = UniqueId>` permette a ogni entità di avere il proprio ID tipizzato (`OrderId`, `CustomerId`) mantenendo un default sensato. |
-| **Union Types & `Record<K, V>`** | `src/order/domain/value-objects/order-status.vo.ts` (righe 3-20)<br>`src/shared/infrastructure/filters/application-exception.filter.ts` (righe 13-17) | `Record<OrderStatusValue, OrderStatusValue[]>` e `Record<ApplicationExceptionCode, HttpStatus>` garantiscono a compile-time che **ogni** stato o codice d'errore sia gestito: se ne aggiungi uno nuovo e dimentichi di mapparlo, TypeScript fallisce la compilazione! |
-| **`Symbol` come token runtime** | `src/order/application/ports/order.repository.port.ts` | Le `interface` TypeScript **spariscono a runtime** (type erasure). Per questo NestJS non può iniettare `OrderRepositoryPort`: si usa `export const ORDER_REPOSITORY = Symbol('ORDER_REPOSITORY')` come token univoco a runtime e l'interfaccia come tipo a compile-time. |
-| **Type Inference da ORM (`$inferSelect`)** | `src/order/infrastructure/adapters/drizzle-order.repository.ts` (righe 121, 161) | `typeof orders.$inferSelect` deriva automaticamente il tipo TypeScript della riga SQL dallo schema Drizzle, evitando di duplicare interfacce DB a mano. |
+| **`private constructor` + Factory statiche** | [`src/customers/domain/value-objects/email.vo.ts`](../src/customers/domain/value-objects/email.vo.ts)<br>[`src/shared/domain/value-objects/money.vo.ts`](../src/shared/domain/value-objects/money.vo.ts) | Impedisce di creare un `Email` o un `Money` invalido con `new`. L'unico ingresso è `Email.create(...)` o `Money.create(...)`: se hai l'oggetto in mano, **sai per certo che è valido**. |
+| **`readonly` e `ReadonlyArray<T>`** | [`src/order/domain/entities/order.entity.ts`](../src/order/domain/entities/order.entity.ts) (righe 27-35, 113) | `get items(): ReadonlyArray<OrderItem>` impedisce al codice esterno di fare `order.items.push(...)` scavalcando le regole dell'aggregato. |
+| **Generics con vincolo (`extends`)** | [`src/shared/domain/entity.ts`](../src/shared/domain/entity.ts)<br>[`src/order/domain/entities/order-item.entity.ts`](../src/order/domain/entities/order-item.entity.ts) | `Entity<T extends UniqueId = UniqueId>` permette a ogni entità di avere il proprio ID tipizzato (`OrderId`, `CustomerId`) mantenendo un default sensato. |
+| **Union Types & `Record<K, V>`** | [`src/order/domain/value-objects/order-status.vo.ts`](../src/order/domain/value-objects/order-status.vo.ts) (righe 3-20)<br>[`src/shared/infrastructure/filters/application-exception.filter.ts`](../src/shared/infrastructure/filters/application-exception.filter.ts) (righe 13-17) | `Record<OrderStatusValue, OrderStatusValue[]>` e `Record<ApplicationExceptionCode, HttpStatus>` garantiscono a compile-time che **ogni** stato o codice d'errore sia gestito: se ne aggiungi uno nuovo e dimentichi di mapparlo, TypeScript fallisce la compilazione! |
+| **`Symbol` come token runtime** | [`src/order/application/ports/order.repository.port.ts`](../src/order/application/ports/order.repository.port.ts) | Le `interface` TypeScript **spariscono a runtime** (type erasure). Per questo NestJS non può iniettare `OrderRepositoryPort`: si usa `export const ORDER_REPOSITORY = Symbol('ORDER_REPOSITORY')` come token univoco a runtime e l'interfaccia come tipo a compile-time. |
+| **Type Inference da ORM (`$inferSelect`)** | [`src/order/infrastructure/adapters/drizzle-order.repository.ts`](../src/order/infrastructure/adapters/drizzle-order.repository.ts) (righe 121, 161) | `typeof orders.$inferSelect` deriva automaticamente il tipo TypeScript della riga SQL dallo schema Drizzle, evitando di duplicare interfacce DB a mano. |
 
 ---
 
@@ -76,15 +78,15 @@ HTTP Request
 ### Meccanismi NestJS da padroneggiare nel codice
 
 1. **Incapsulamento dei Moduli (`imports`, `providers`, `exports`)**:
-   * Apri `src/customers/customer.module.ts`: nota che `exports: [CUSTOMER_REPOSITORY, NOTIFICATION_SERVICE]` espone **solo** quei due token. Tutto il resto (controller, handler interni) resta privato.
-   * Apri `src/shared/infrastructure/database/postgres/drizzle.module.ts`: il decoratore `@Global()` rende `DRIZZLE` iniettabile ovunque senza dover importare `DrizzleModule` in ogni modulo.
+   * Apri [`src/customers/customer.module.ts`](../src/customers/customer.module.ts): nota che `exports: [CUSTOMER_REPOSITORY, NOTIFICATION_SERVICE]` espone **solo** quei due token. Tutto il resto (controller, handler interni) resta privato.
+   * Apri [`src/shared/infrastructure/database/postgres/drizzle.module.ts`](../src/shared/infrastructure/database/postgres/drizzle.module.ts): il decoratore `@Global()` rende `DRIZZLE` iniettabile ovunque senza dover importare `DrizzleModule` in ogni modulo.
 2. **Custom Providers (`useClass` vs `useFactory`)**:
    * `useClass` (es. `OrderModule`): binding statico 1-a-1 tra token e classe.
    * `useFactory` + `inject` (es. `ProductModule` su `PRODUCT_REPOSITORY`, `CustomerModule` su `NOTIFICATION_SERVICE`): permette di scegliere **a runtime** quale implementazione istanziare leggendo `ConfigService`.
 3. **CQRS & RxJS (`@nestjs/cqrs`)**:
    * `CqrsModule.forRoot()` in `AppModule` registra un singolo `CommandBus`, `QueryBus` e `EventBus` condivisi.
    * `@CommandHandler`, `@QueryHandler`, `@EventsHandler`, `@Saga()` vengono scoperti automaticamente da NestJS se le classi sono elencate nei `providers` del modulo (osserva i file `index.ts` che esportano array `CommandHandlers`, `QueryHandlers`, `EventHandlers` poi espansi con `...CommandHandlers`).
-   * `rawBody: true` in `src/main.ts` conserva il buffer HTTP grezzo su `req.rawBody`, letto dal decoratore `@RawBody()` in `PaymentController` per verificare la firma HMAC di Stripe.
+   * `rawBody: true` in [`src/main.ts`](../src/main.ts) conserva il buffer HTTP grezzo su `req.rawBody`, letto dal decoratore `@RawBody()` in `PaymentController` per verificare la firma HMAC di Stripe.
 
 ---
 
@@ -95,14 +97,14 @@ Il DDD risponde a una domanda precisa: **dove deve vivere la logica di business 
 ### 1. DDD Strategico (i confini grandi)
 * **Bounded Context**: nel mondo reale "Ordine" significa cose diverse per chi spedisce e per chi gestisce i pagamenti. Qui `Order` gestisce articoli, indirizzi e stato di spedizione; `Payment` vede dell'ordine **solo** ciò che gli serve per incassare (`OrderPricing`: totale e righe) tramite un **Anti-Corruption Layer** (`OrderPricingAdapter`).
 * **Ubiquitous Language**: i metodi non si chiamano `create()` / `updateStatus('confirmed')` — si chiamano `Order.place()`, `order.confirm()`, `order.ship(trackingNumber)`, `order.cancel(reason)`, `Payment.initiate()`, `Customer.register()`. Il codice parla la lingua del business.
-* **Shared Kernel** (`src/shared/domain/`): pochissimi concetti universali condivisi da tutti i contesti (`Money`, `UniqueId`, `Entity`, `AggregateRoot`).
+* **Shared Kernel** ([`src/shared/domain/`](../src/shared/domain)): pochissimi concetti universali condivisi da tutti i contesti (`Money`, `UniqueId`, `Entity`, `AggregateRoot`).
 
 ### 2. DDD Tattico (i mattoni dentro un contesto)
 
 | Pattern DDD | Caratteristica chiave | Esempio nel repo |
 | :--- | :--- | :--- |
 | **Value Object** | Definito dai suoi **valori** (non ha ID), **immutabile**, auto-validante, contiene comportamento. | `Money`, `Email`, `Sku`, `ShippingAddress`, `OrderStatus`, `PaymentStatus` |
-| **Entity** | Definita dalla sua **identità** (`id`), mantiene uguaglianza per ID (`entity.equals(other)`). | `OrderItem` (`src/order/domain/entities/order-item.entity.ts`) |
+| **Entity** | Definita dalla sua **identità** (`id`), mantiene uguaglianza per ID (`entity.equals(other)`). | `OrderItem` ([`src/order/domain/entities/order-item.entity.ts`](../src/order/domain/entities/order-item.entity.ts)) |
 | **Aggregate Root** | Entità "guardiana" che protegge gli invarianti di tutto il grappolo. Si accede alle entità figlie **solo** attraverso la radice; si salva/carica sempre l'intero aggregato come unità atomica. | `Order` (possiede `OrderItem[]`), `Payment`, `Customer`, `Product` |
 | **Domain Event** | Un **fatto già accaduto** (sempre al passato!). Disaccoppia l'azione principale dagli effetti collaterali. | `OrderPlacedEvent`, `PaymentCompletedEvent`, `OrderConfirmedEvent`, `CustomerRegisteredEvent` |
 | **Repository** | Astrazione simile a una collezione in memoria per salvare/recuperare **solo Aggregate Root** (mai `OrderItemRepository`!). | `OrderRepositoryPort`, `CustomerRepositoryPort` |
@@ -141,7 +143,7 @@ La regola d'oro della Clean Architecture è una sola — la **Dependency Rule**:
 
 * **Come fa `PlaceOrderHandler` (Application) a salvare su Postgres senza importare `DrizzleOrderRepository` (Infrastructure)?**
   Con la **Dependency Inversion**:
-  1. `Application` definisce l'interfaccia `OrderRepositoryPort` (`src/order/application/ports/order.repository.port.ts`).
+  1. `Application` definisce l'interfaccia `OrderRepositoryPort` ([`src/order/application/ports/order.repository.port.ts`](../src/order/application/ports/order.repository.port.ts)).
   2. `Infrastructure` importa quell'interfaccia e la implementa (`class DrizzleOrderRepository implements OrderRepositoryPort`).
   3. `OrderModule` (il *Composition Root* del modulo) collega i due pezzi con `{ provide: ORDER_REPOSITORY, useClass: DrizzleOrderRepository }`.
 * **Il test del nove**: guarda `ProductModule`! Poiché `CreateProductHandler` dipende solo da `ProductRepository`, cambiare database da PostgreSQL a MongoDB ha richiesto **zero modifiche** nei casi d'uso e nel dominio.
@@ -165,9 +167,9 @@ Quando vorrai mettere le mani sul codice per consolidare ciò che hai studiato, 
 
 ### Livello 2 — Clean Architecture Refactoring
 3. **Ripulisci i confini dei moduli**:
-   * Sposta `CustomerRegisteredEvent` da `src/product/domain/events/` a `src/customers/domain/events/`.
-   * Sposta `PaymentGatewayPort` da `src/payment/ports/` a `src/payment/application/ports/`.
-   * Fai estendere `Payment` dal wrapper `src/shared/domain/aggregate-root.ts` invece che direttamente da `@nestjs/cqrs`.
+   * Sposta `CustomerRegisteredEvent` da [`src/product/domain/events/`](../src/product/domain/events) a `src/customers/domain/events/`.
+   * Sposta `PaymentGatewayPort` da [`src/payment/ports/`](../src/payment/ports) a [`src/payment/application/ports/`](../src/payment/application/ports).
+   * Fai estendere `Payment` dal wrapper [`src/shared/domain/aggregate-root.ts`](../src/shared/domain/aggregate-root.ts) invece che direttamente da `@nestjs/cqrs`.
 4. **Rimuovi il leak Stripe da `PaymentController`**:
    * Modifica `PaymentGatewayPort.constructWebhookEvent(...)` affinché restituisca un tipo neutro del layer Application (es. `{ type: 'payment_succeeded'; paymentId: string; transactionId: string } | { type: 'ignored' }`), spostando la lettura di `checkout.session.completed` e `session.payment_intent` dentro `StripePaymentAdapter`.
 

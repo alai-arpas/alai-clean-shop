@@ -1,6 +1,8 @@
 # C4 Livello 2 — Container Diagram & Data Model
 
-Il **Container Diagram** apre la scatola nera di Clean Shop e mostra le unità eseguibili/deployabili (processi applicativi e data store) definite dal codice e da `docker-compose.yml`.
+**Navigazione:** [Indice](./README.md) · [C4-1 Context](./c4-1-context.md) · **C4-2 Container** · [C4-3 Components](./c4-3-components.md) · [C4-4 Code](./c4-4-code-and-domain.md) · [Flussi & ADR](./flows-and-adr.md) · [Guida Studio](./study-guide.md) · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md)
+
+Il **Container Diagram** apre la scatola nera di Clean Shop e mostra le unità eseguibili/deployabili (processi applicativi e data store) definite dal codice e da [`docker-compose.yml`](../docker-compose.yml).
 
 ---
 
@@ -45,7 +47,7 @@ C4Container
 
 ## Modello Dati Relazionale (PostgreSQL — Drizzle Schema)
 
-Lo schema sorgente si trova in `src/shared/infrastructure/database/postgres/schema/`. Tutti gli importi monetari sono salvati come **interi in centesimi** (`integer`) affiancati dal codice valuta ISO-4217 (`varchar(3)`), evitando completamente imprecisioni floating-point.
+Lo schema sorgente si trova in [`src/shared/infrastructure/database/postgres/schema/`](../src/shared/infrastructure/database/postgres/schema). Tutti gli importi monetari sono salvati come **interi in centesimi** (`integer`) affiancati dal codice valuta ISO-4217 (`varchar(3)`), evitando completamente imprecisioni floating-point.
 
 ```mermaid
 erDiagram
@@ -145,11 +147,11 @@ Quando `DATABASE=mongodb`, `MongoProductRepository` persiste documenti con strut
 
 ## Configurazione Runtime e Modalità Fallback (Senza Variabili d'Ambiente)
 
-Tutte le variabili sono documentate in `.env.example`. Per consentire l'avvio del server anche in ambienti privi di database o credenziali esterne (come AI Studio o ambienti locali senza Docker), i provider infrastrutturali implementano un fallback automatico:
+Tutte le variabili sono documentate in [`.env.example`](../.env.example). Per consentire l'avvio del server anche in ambienti privi di database o credenziali esterne (come AI Studio o ambienti locali senza Docker), i provider infrastrutturali implementano un fallback automatico:
 
 | Variabile | Componente | Comportamento con variabile presente | Comportamento di fallback (assente / non raggiungibile) |
 | :--- | :--- | :--- | :--- |
-| `PORT` | `src/main.ts` | Ascolta su `0.0.0.0:<PORT>` | Ascolta su `0.0.0.0:3000` |
+| `PORT` | [`src/main.ts`](../src/main.ts) | Ascolta su `0.0.0.0:<PORT>` | Ascolta su `0.0.0.0:3000` |
 | `POSTGRES_DATABASE_URL` | `DrizzleProvider` | Connessione reale PostgreSQL + healthcheck `SELECT 1` | Warning su log + mock proxy Drizzle sicuro |
 | `MONGODB_URI`, `MONGODB_DB_NAME` | `MongoProvider` | Connessione reale MongoDB (`clean_shop`) | Warning su log + store `Map` in-memory |
 | `DATABASE` | `ProductModule` | `mongodb` → `MongoProductRepository`; altro → `DrizzleProductRepository` | Default `DrizzleProductRepository` |

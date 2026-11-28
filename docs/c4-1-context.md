@@ -1,5 +1,7 @@
 # C4 Livello 1 — System Context
 
+**Navigazione:** [Indice](./README.md) · **C4-1 Context** · [C4-2 Container](./c4-2-container.md) · [C4-3 Components](./c4-3-components.md) · [C4-4 Code](./c4-4-code-and-domain.md) · [Flussi & ADR](./flows-and-adr.md) · [Guida Studio](./study-guide.md) · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md)
+
 Il **System Context Diagram** mostra **Clean Shop** come una singola scatola nera al centro del proprio ecosistema, evidenziando **chi** utilizza il sistema e con **quali sistemi esterni** interagisce.
 
 ---
@@ -50,15 +52,15 @@ C4Context
 
 Clean Shop **non include** un frontend né gestisce direttamente dati di carte di credito:
 * La sicurezza PCI-DSS è delegata interamente a **Stripe Checkout**.
-* Il backend espone un'API HTTP/JSON sulla porta `3000` e abilita `rawBody: true` a livello di bootstrap (`src/main.ts`) **esclusivamente** per consentire la verifica crittografica della firma HMAC (`stripe-signature`) sui webhook in ingresso.
+* Il backend espone un'API HTTP/JSON sulla porta `3000` e abilita `rawBody: true` a livello di bootstrap ([`src/main.ts`](../src/main.ts)) **esclusivamente** per consentire la verifica crittografica della firma HMAC (`stripe-signature`) sui webhook in ingresso.
 * Non gestisce autenticazione/autorizzazione JWT o RBAC: nel corso didattico il focus è interamente sull'isolamento dei Bounded Context, sulla purezza del Dominio e sui pattern CQRS/Event-Driven.
 
 ### 3. Sistemi Esterni
 
 | Sistema Esterno | Protocollo / SDK | Direzione | Ruolo architetturale | Adapter nel codice |
 | :--- | :--- | :--- | :--- | :--- |
-| **Stripe** | HTTPS (`stripe` SDK) + Webhook | Bidirezionale | Creazione sessioni di pagamento e conferma asincrona tramite evento `checkout.session.completed`. | `StripePaymentAdapter` (`src/payment/infrastructure/adapters/stripe-payment.adapter.ts`) |
-| **Server SMTP** | SMTP (`nodemailer`) | In uscita | Invio email transazionali ai clienti e all'amministratore. Sostituibile con logging su console senza toccare la business logic. | `NodemailerEmailAdapter` / `ConsoleNotificationAdapter` (`src/customers/infrastructure/adapters/`) |
+| **Stripe** | HTTPS (`stripe` SDK) + Webhook | Bidirezionale | Creazione sessioni di pagamento e conferma asincrona tramite evento `checkout.session.completed`. | `StripePaymentAdapter` ([`src/payment/infrastructure/adapters/stripe-payment.adapter.ts`](../src/payment/infrastructure/adapters/stripe-payment.adapter.ts)) |
+| **Server SMTP** | SMTP (`nodemailer`) | In uscita | Invio email transazionali ai clienti e all'amministratore. Sostituibile con logging su console senza toccare la business logic. | `NodemailerEmailAdapter` / `ConsoleNotificationAdapter` ([`src/customers/infrastructure/adapters/`](../src/customers/infrastructure/adapters)) |
 
 ---
 

@@ -1,5 +1,7 @@
 # 03 — Domain-Driven Design (DDD) Essenziale per Capire Clean Shop
 
+**Navigazione:** [Indice](../README.md) · [C4-1 Context](../c4-1-context.md) · [C4-2 Container](../c4-2-container.md) · [C4-3 Components](../c4-3-components.md) · [C4-4 Code](../c4-4-code-and-domain.md) · [Flussi & ADR](../flows-and-adr.md) · [Guida Studio](../study-guide.md) · [01 TS](./01-typescript-essentials.md) · [02 NestJS](./02-nestjs-essentials.md) · **03 DDD** · [04 Clean Arch](./04-clean-architecture-essentials.md) · [05 Mappa & Lab](./05-mappa-concetti-e-laboratorio.md)
+
 Il DDD è un approccio alla progettazione del software che mette **le regole del dominio di business al centro del codice**, invece di modellarlo partendo dalle tabelle del database. Qui trovi solo i concetti presenti in Clean Shop, legati uno per uno ai file del repository.
 
 ---
@@ -22,13 +24,13 @@ Nomi di classi, metodi ed eventi rispecchiano le azioni reali del business, non 
 * `Payment.initiate(...)`, `payment.startCheckout()`, `payment.complete(...)`
 * `Customer.register(...)`
 
-### 3. Shared Kernel (`src/shared/domain/`)
+### 3. Shared Kernel ([`src/shared/domain/`](../../src/shared/domain))
 Un piccolo nucleo di concetti condivisi tra tutti i Bounded Context per evitare duplicazioni banali: `Money`, `UniqueId`, `Entity`, `AggregateRoot`, `DomainException`, `ApplicationException`.
 
 ### 4. Anti-Corruption Layer (ACL)
 Quando un Bounded Context ha bisogno di dati da un altro contesto, non importa direttamente le sue entità nel proprio dominio: crea una **Port** con il *proprio* linguaggio e un **Adapter** che traduce.
-* **Esempio perfetto nel repo**: `Payment` definisce `OrderPricingPort` (`{ total, lines }`) in `src/payment/application/ports/order-pricing.port.ts`. L'adapter `OrderPricingAdapter` legge `Order` da `ORDER_REPOSITORY` e lo traduce in `OrderPricing`. Se domani `Order` cambia struttura interna, `CreatePaymentHandler` non deve cambiare una virgola.
-* Stesso principio per `CustomerPort`/`CustomerAdapter` e `ProductPort`/`ProductAdapter` dentro `src/order/`.
+* **Esempio perfetto nel repo**: `Payment` definisce `OrderPricingPort` (`{ total, lines }`) in [`src/payment/application/ports/order-pricing.port.ts`](../../src/payment/application/ports/order-pricing.port.ts). L'adapter `OrderPricingAdapter` legge `Order` da `ORDER_REPOSITORY` e lo traduce in `OrderPricing`. Se domani `Order` cambia struttura interna, `CreatePaymentHandler` non deve cambiare una virgola.
+* Stesso principio per `CustomerPort`/`CustomerAdapter` e `ProductPort`/`ProductAdapter` dentro [`src/order/`](../../src/order).
 
 > Approfondimento: [Martin Fowler — Bounded Context](https://martinfowler.com/bliki/BoundedContext.html) · [Ubiquitous Language](https://martinfowler.com/bliki/UbiquitousLanguage.html)
 
@@ -42,12 +44,12 @@ Un oggetto che rappresenta un **valore descrittivo senza identità propria**:
 * È **immutabile**: `money.add(other)` restituisce un **nuovo** `Money`, non modifica `this`.
 * Si **auto-valida** alla creazione (es. `Email.create(...)`, `Sku.create(...)`, `Money.create(...)`).
 * **Anti-pattern che risolve**: *Primitive Obsession* (usare `string` o `number` nudi dappertutto, rischiando di sommare dollari ed euro o passare una stringa vuota come email).
-* **Esempio avanzato nel repo**: `OrderStatus` (`src/order/domain/value-objects/order-status.vo.ts`) incapsula l'intera **macchina a stati finiti** (`VALID_TRANSITIONS`), rendendo impossibile una transizione illegale come `delivered → pending`.
+* **Esempio avanzato nel repo**: `OrderStatus` ([`src/order/domain/value-objects/order-status.vo.ts`](../../src/order/domain/value-objects/order-status.vo.ts)) incapsula l'intera **macchina a stati finiti** (`VALID_TRANSITIONS`), rendendo impossibile una transizione illegale come `delivered → pending`.
 
 > Approfondimento: [Martin Fowler — Value Object](https://martinfowler.com/bliki/ValueObject.html)
 
 ### 2. Entity vs Aggregate Root (`domain/entities/`)
-* **Entity (`Entity<T>`)**: ha un'**identità univoca** (`id`) che resta uguale anche se cambiano gli attributi. Esempio nel repo: `OrderItem` (`src/order/domain/entities/order-item.entity.ts`).
+* **Entity (`Entity<T>`)**: ha un'**identità univoca** (`id`) che resta uguale anche se cambiano gli attributi. Esempio nel repo: `OrderItem` ([`src/order/domain/entities/order-item.entity.ts`](../../src/order/domain/entities/order-item.entity.ts)).
 * **Aggregate Root (`AggregateRoot`)**: è l'entità "capo" di un gruppo di oggetti che devono restare sempre coerenti tra loro (**confine di consistenza**).
   * `Order` è l'Aggregate Root; `OrderItem` è un'entità figlia interna.
   * Non esiste un `OrderItemRepository` né un `OrderItemController`: ogni modifica o salvataggio passa da `Order` e da `DrizzleOrderRepository.save(order)` dentro una transazione unica.

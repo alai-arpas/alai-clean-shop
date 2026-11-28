@@ -1,12 +1,14 @@
 # 04 — Clean Architecture, Ports & Adapters e CQRS in Clean Shop
 
+**Navigazione:** [Indice](../README.md) · [C4-1 Context](../c4-1-context.md) · [C4-2 Container](../c4-2-container.md) · [C4-3 Components](../c4-3-components.md) · [C4-4 Code](../c4-4-code-and-domain.md) · [Flussi & ADR](../flows-and-adr.md) · [Guida Studio](../study-guide.md) · [01 TS](./01-typescript-essentials.md) · [02 NestJS](./02-nestjs-essentials.md) · [03 DDD](./03-ddd-essentials.md) · **04 Clean Arch** · [05 Mappa & Lab](./05-mappa-concetti-e-laboratorio.md)
+
 Mentre il **DDD** ti dice *come modellare il business*, la **Clean Architecture** (e la sua gemella **Hexagonal Architecture / Ports & Adapters**) ti dice *come organizzare le cartelle e le dipendenze* affinché il business resti indipendente da framework, database e librerie esterne.
 
 ---
 
 ## 1. I 4 Layer presenti in ogni modulo del repo
 
-Apri qualsiasi modulo (es. `src/order/`) e troverai sempre le stesse 4 cartelle:
+Apri qualsiasi modulo (es. [`src/order/`](../../src/order)) e troverai sempre le stesse 4 cartelle:
 
 | Layer | Cartella | Responsabilità | Può importare da |
 | :--- | :--- | :--- | :--- |
@@ -27,9 +29,9 @@ Se provi a cercare la parola `drizzle` o `stripe` o `nodemailer` dentro qualsias
 
 Come fa `CreateProductHandler` (Application) a salvare un prodotto su PostgreSQL o MongoDB senza importare Drizzle né Mongo?
 
-1. **Port** (`src/product/application/ports/product.repository.port.ts`): è la "presa di corrente" definita dal core applicativo (`interface ProductRepository` + token `PRODUCT_REPOSITORY`).
-2. **Adapter** (`drizzle-product.repository.ts` e `mongo-product.repository.ts`): sono le "spine" intercambiabili che implementano quella presa.
-3. **Composition Root** (`src/product/product.module.ts`): il modulo NestJS decide quale spina collegare alla presa tramite Dependency Injection.
+1. **Port** ([`src/product/application/ports/product.repository.port.ts`](../../src/product/application/ports/product.repository.port.ts)): è la "presa di corrente" definita dal core applicativo (`interface ProductRepository` + token `PRODUCT_REPOSITORY`).
+2. **Adapter** ([`drizzle-product.repository.ts`](../../src/product/infrastructure/adapters/drizzle-product.repository.ts) e [`mongo-product.repository.ts`](../../src/product/infrastructure/adapters/mongo-product.repository.ts)): sono le "spine" intercambiabili che implementano quella presa.
+3. **Composition Root** ([`src/product/product.module.ts`](../../src/product/product.module.ts)): il modulo NestJS decide quale spina collegare alla presa tramite Dependency Injection.
 
 ### La prova concreta in questo repository
 Guarda due casi di sostituzione reale già presenti nel codice:
@@ -43,7 +45,7 @@ Guarda due casi di sostituzione reale già presenti nel codice:
 ## 3. Persistence Ignorance & Mapping (`toPersistence` / `toDomain`)
 
 Nota che nelle entità (`Order`, `Product`, `Customer`) **non esistono decoratori ORM** (niente `@Entity()`, `@Column()`, `@OneToMany()`).
-* Lo schema del database sta separato in `src/shared/infrastructure/database/postgres/schema/`.
+* Lo schema del database sta separato in [`src/shared/infrastructure/database/postgres/schema/`](../../src/shared/infrastructure/database/postgres/schema).
 * Ogni Repository Adapter ha due metodi statici privati:
   * `toPersistence(aggregate)` → converte l'aggregato (con Value Objects come `Money` e `ShippingAddress`) in colonne piatte SQL (`price_amount` in centesimi, `shipping_street`, ecc.).
   * `toDomain(row)` → riconverte la riga SQL in un aggregato chiamando `Aggregate.reconstitute(...)`.

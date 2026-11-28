@@ -1,5 +1,7 @@
 # Flussi End-to-End (Sequence Diagrams) & Decisioni Architetturali (ADR)
 
+**Navigazione:** [Indice](./README.md) · [C4-1 Context](./c4-1-context.md) · [C4-2 Container](./c4-2-container.md) · [C4-3 Components](./c4-3-components.md) · [C4-4 Code](./c4-4-code-and-domain.md) · **Flussi & ADR** · [Guida Studio](./study-guide.md) · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md)
+
 Questo documento traccia dinamicamente i flussi principali attraverso tutti i layer (Presentation → Application → Domain → Infrastructure) e raccoglie le **Decisioni Architetturali (ADR)** e le **osservazioni critiche** sul repository.
 
 ---
@@ -211,14 +213,14 @@ sequenceDiagram
 
 Utile da tenere a mente durante lo studio del corso o per un eventuale refactoring:
 
-1. **Leak Stripe nel Presentation Layer (`src/payment/presentation/payment.controller.ts`)**: `PaymentController` inietta direttamente `PAYMENT_GATEWAY` e ispeziona campi specifici di Stripe (`checkout.session.completed`, `session.payment_intent`). In una Clean Architecture rigorosa, l'adapter dovrebbe tradurre il webhook in un oggetto neutro del layer Application.
+1. **Leak Stripe nel Presentation Layer ([`src/payment/presentation/payment.controller.ts`](../src/payment/presentation/payment.controller.ts))**: `PaymentController` inietta direttamente `PAYMENT_GATEWAY` e ispeziona campi specifici di Stripe (`checkout.session.completed`, `session.payment_intent`). In una Clean Architecture rigorosa, l'adapter dovrebbe tradurre il webhook in un oggetto neutro del layer Application.
 2. **Posizionamento file fuori contesto**:
-   * `CustomerRegisteredEvent` si trova in `src/product/domain/events/customer-registered.event.ts` pur essendo emesso da `Customer` e gestito in `customers`.
-   * `PaymentGatewayPort` si trova in `src/payment/ports/payment-gateway.port.ts` invece di `src/payment/application/ports/`.
-3. **Bypass del wrapper `AggregateRoot`**: `src/payment/domain/entities/payment.entity.ts` importa `AggregateRoot` direttamente da `@nestjs/cqrs` anziché dal wrapper `src/shared/domain/aggregate-root.ts`.
-4. **Accoppiamento diretto su `NOTIFICATION_SERVICE`**: gli Event Handler di `order` importano `NOTIFICATION_SERVICE` direttamente da `src/customers/application/ports/notification.port.ts` invece di passare per uno Shared Kernel o una Port propria del contesto `order`.
+   * `CustomerRegisteredEvent` si trova in [`src/product/domain/events/customer-registered.event.ts`](../src/product/domain/events/customer-registered.event.ts) pur essendo emesso da `Customer` e gestito in `customers`.
+   * `PaymentGatewayPort` si trova in [`src/payment/ports/payment-gateway.port.ts`](../src/payment/ports/payment-gateway.port.ts) invece di [`src/payment/application/ports/`](../src/payment/application/ports).
+3. **Bypass del wrapper `AggregateRoot`**: [`src/payment/domain/entities/payment.entity.ts`](../src/payment/domain/entities/payment.entity.ts) importa `AggregateRoot` direttamente da `@nestjs/cqrs` anziché dal wrapper [`src/shared/domain/aggregate-root.ts`](../src/shared/domain/aggregate-root.ts).
+4. **Accoppiamento diretto su `NOTIFICATION_SERVICE`**: gli Event Handler di `order` importano `NOTIFICATION_SERVICE` direttamente da [`src/customers/application/ports/notification.port.ts`](../src/customers/application/ports/notification.port.ts) invece di passare per uno Shared Kernel o una Port propria del contesto `order`.
 5. **Micro-bug didattici noti**:
-   * `Money.isGreaterThan()` (`src/shared/domain/value-objects/money.vo.ts`) usa `>=` invece di `>` (impedendo uno sconto esatto del 100%).
+   * `Money.isGreaterThan()` ([`src/shared/domain/value-objects/money.vo.ts`](../src/shared/domain/value-objects/money.vo.ts)) usa `>=` invece di `>` (impedendo uno sconto esatto del 100%).
    * `Money.assertSameCurrency()` stampa `${this.currency} vs ${this.currency}` invece di `${this.currency} vs ${other.currency}`.
    * `CreatePaymentHandler` lancia `ApplicationException` senza specificare `ApplicationExceptionCode.NOT_FOUND` quando l'ordine non esiste (restituendo `400` invece di `404`).
-   * `OrderDeliveredHandler` (`src/order/application/events/order-delivered.handler.ts`) tipizza il parametro `handle(event: OrderShippedEvent)` invece di `OrderDeliveredEvent` (funziona a runtime solo perché entrambi espongono `orderId` e `customerId`).
+   * `OrderDeliveredHandler` ([`src/order/application/events/order-delivered.handler.ts`](../src/order/application/events/order-delivered.handler.ts)) tipizza il parametro `handle(event: OrderShippedEvent)` invece di `OrderDeliveredEvent` (funziona a runtime solo perché entrambi espongono `orderId` e `customerId`).
