@@ -19,7 +19,7 @@ export class OrderConfirmedHandler implements IEventHandler<OrderConfirmedEvent>
     const { street, city, state, zipCode, country } = event.shippingAddress;
 
     await this.notifcationService.sendNotification({
-      recipientId: this.configService.getOrThrow('ADMIN_USER_ID'),
+      recipientId: this.configService.get<string>('ADMIN_USER_ID', 'admin'),
       subject: 'Order Ready to Ship',
       message:
         `Order ${event.orderId} has been paid and is ready for shipment.\n` +

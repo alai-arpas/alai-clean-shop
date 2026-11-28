@@ -1,5 +1,9 @@
 import { Module } from '@nestjs/common';
-import { CUSTOMER_REPOSITORY } from './application/ports/customer.repository.port';
+import { ConfigService } from '@nestjs/config';
+import {
+  CUSTOMER_REPOSITORY,
+  CustomerRepositoryPort,
+} from './application/ports/customer.repository.port';
 import { DrizzleCustomerRepository } from './infrastructure/adapters/drizzle-customer.repository';
 import { CommandHandlers } from './application/use-cases';
 import { CustomerController } from './presentation/customer.controller';
@@ -7,6 +11,7 @@ import { QueryHandlers } from './application/queries/handlers';
 import { NOTIFICATION_SERVICE } from './application/ports/notification.port';
 import { EventHandlers } from './application/events';
 import { NodemailerEmailAdapter } from './infrastructure/adapters/nodemailer-notification.adapter';
+import { ConsoleNotificationAdapter } from './infrastructure/adapters/console-notification.adapter';
 
 @Module({
   controllers: [CustomerController],
@@ -20,7 +25,16 @@ import { NodemailerEmailAdapter } from './infrastructure/adapters/nodemailer-not
     },
     {
       provide: NOTIFICATION_SERVICE,
-      useClass: NodemailerEmailAdapter,
+      useFactory: (
+        configService: ConfigService,
+        customerRepository: CustomerRepositoryPort,
+      ) => {
+        if (configService.get<string>('SMTP_HOST')) {
+          return new NodemailerEmailAdapter(configService, customerRepository);
+        }
+        return new ConsoleNotificationAdapter(customerRepository);
+      },
+      inject: [ConfigService, CUSTOMER_REPOSITORY],
     },
   ],
   exports: [CUSTOMER_REPOSITORY, NOTIFICATION_SERVICE],
