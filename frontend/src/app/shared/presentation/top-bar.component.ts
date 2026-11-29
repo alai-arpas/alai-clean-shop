@@ -50,6 +50,13 @@ import { CartFacade } from '../../order/application/facades/cart.facade';
           >
             Eventi
           </a>
+          <a
+            routerLink="/learn"
+            routerLinkActive="text-teal-700 bg-teal-50/70 font-semibold"
+            class="whitespace-nowrap shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          >
+            Guida
+          </a>
         </nav>
 
         <button

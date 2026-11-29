@@ -39,6 +39,14 @@ export const appRoutes: Routes = [
       ),
   },
   {
+    path: 'learn',
+    title: 'Guida & C4 · Clean Shop',
+    loadComponent: () =>
+      import('./learning/presentation/learn-page.component').then(
+        (m) => m.LearnPageComponent,
+      ),
+  },
+  {
     path: '**',
     redirectTo: 'shop',
   },
