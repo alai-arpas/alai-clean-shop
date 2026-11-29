@@ -59,6 +59,14 @@ export const STUDY_DOC_CATALOG: readonly StudyDocEntry[] = [
     category: 'essentials',
   },
   {
+    id: '07-meta-ai',
+    code: '07',
+    title: 'Come è Nata la Guida & AI',
+    summary: 'Architettura del contesto learning, ciclo autonomo e ruolo di Gemini, AI Studio e Antigravity.',
+    path: 'docs/study/07-come-e-nata-la-guida-e-workflow-ai.md',
+    category: 'essentials',
+  },
+  {
     id: 'guide',
     code: 'Percorso',
     title: 'Guida allo Studio',

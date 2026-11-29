@@ -72,7 +72,7 @@ import { SourceCodeDrawerComponent } from './source-code-drawer.component';
           <aside class="lg:col-span-4 xl:col-span-3 space-y-6">
             <div>
               <h2 class="font-display text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Schede Concetti (01 → 06)
+                Schede Concetti (01 → 07)
               </h2>
               <nav aria-label="Schede essenziali" class="mt-2 space-y-1">
                 @for (doc of facade.essentialDocs; track doc.id) {
