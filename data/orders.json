@@ -28,5 +28,105 @@
     ],
     "createdAt": "2026-11-28T19:19:56.987Z",
     "updatedAt": "2026-11-28T19:19:58.263Z"
+  },
+  {
+    "id": "005bd271-0c0d-4f84-8f53-00bda94bddaa",
+    "customerId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "status": "pending",
+    "totalAmount": 11350,
+    "totalCurrency": "EUR",
+    "shippingAddress": {
+      "street": "Via Brera 28",
+      "city": "Milano",
+      "state": "MI",
+      "zipCode": "20121",
+      "country": "IT"
+    },
+    "trackingNumber": null,
+    "notes": null,
+    "items": [
+      {
+        "id": "e67aeda4-ff56-4e75-bf37-2e4b2ae30c18",
+        "productId": "8f8f39a1-a5ae-44dc-bb1f-a1757e6bebc1",
+        "productName": "Clean Architecture Book",
+        "unitPriceAmount": 4550,
+        "unitPriceCurrency": "EUR",
+        "quantity": 1,
+        "discountAmount": null,
+        "discountCurrency": null
+      },
+      {
+        "id": "78b978b1-9c92-4b1f-a087-691b7206d3c7",
+        "productId": "d92f5b10-31c9-4e64-8c44-29b1a7e4f303",
+        "productName": "Matte Ceramic Pour-Over Set",
+        "unitPriceAmount": 6800,
+        "unitPriceCurrency": "EUR",
+        "quantity": 1,
+        "discountAmount": null,
+        "discountCurrency": null
+      }
+    ],
+    "createdAt": "2026-11-29T05:55:15.281Z",
+    "updatedAt": "2026-11-29T05:55:15.281Z"
+  },
+  {
+    "id": "5393de8c-f42e-4a57-9e45-2e359422c6d4",
+    "customerId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "status": "confirmed",
+    "totalAmount": 4550,
+    "totalCurrency": "EUR",
+    "shippingAddress": {
+      "street": "Via Brera 28",
+      "city": "Milano",
+      "state": "MI",
+      "zipCode": "20121",
+      "country": "IT"
+    },
+    "trackingNumber": null,
+    "notes": null,
+    "items": [
+      {
+        "id": "dbb5d810-8506-44f6-9cf7-f10e48732bff",
+        "productId": "8f8f39a1-a5ae-44dc-bb1f-a1757e6bebc1",
+        "productName": "Clean Architecture Book",
+        "unitPriceAmount": 4550,
+        "unitPriceCurrency": "EUR",
+        "quantity": 1,
+        "discountAmount": null,
+        "discountCurrency": null
+      }
+    ],
+    "createdAt": "2026-11-29T05:56:15.638Z",
+    "updatedAt": "2026-11-29T05:56:45.107Z"
+  },
+  {
+    "id": "8e17eed9-29e2-4d05-ac3a-6f35468f2a7e",
+    "customerId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "status": "pending",
+    "totalAmount": 18900,
+    "totalCurrency": "EUR",
+    "shippingAddress": {
+      "street": "Via Brera 28",
+      "city": "Milano",
+      "state": "MI",
+      "zipCode": "20121",
+      "country": "IT"
+    },
+    "trackingNumber": null,
+    "notes": null,
+    "items": [
+      {
+        "id": "ddc1c5b3-b218-409a-a33e-44973cb10dd0",
+        "productId": "c7a41d80-6b4e-4b3b-9e12-1040c8a91f02",
+        "productName": "Anodized 65% Mechanical Keyboard",
+        "unitPriceAmount": 18900,
+        "unitPriceCurrency": "EUR",
+        "quantity": 1,
+        "discountAmount": null,
+        "discountCurrency": null
+      }
+    ],
+    "createdAt": "2026-11-29T06:00:08.971Z",
+    "updatedAt": "2026-11-29T06:00:08.971Z"
   }
 ]

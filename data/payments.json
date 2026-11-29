@@ -8,5 +8,15 @@
     "gatewayTransactionId": "pi_mock_12345",
     "createdAt": "2026-11-28T19:19:57.078Z",
     "updatedAt": "2026-11-28T19:19:57.158Z"
+  },
+  {
+    "id": "814663f6-36ab-4e32-8998-733e7423e8c3",
+    "orderId": "5393de8c-f42e-4a57-9e45-2e359422c6d4",
+    "amount": 4550,
+    "currency": "EUR",
+    "status": "succeeded",
+    "gatewayTransactionId": "pi_mock_814663f6",
+    "createdAt": "2026-11-29T05:56:45.024Z",
+    "updatedAt": "2026-11-29T05:56:45.104Z"
   }
 ]

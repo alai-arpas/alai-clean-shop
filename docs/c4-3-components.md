@@ -1,6 +1,6 @@
 # C4 Livello 3 — Component Diagram (Bounded Contexts & Clean Architecture)
 
-**Navigazione:** [Indice](./README.md) · [C4-1 Context](./c4-1-context.md) · [C4-2 Container](./c4-2-container.md) · **C4-3 Components** · [C4-4 Code](./c4-4-code-and-domain.md) · [Flussi & ADR](./flows-and-adr.md) · [Guida Studio](./study-guide.md) · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md)
+**Navigazione:** [Indice](./README.md) · [C4-1 Context](./c4-1-context.md) · [C4-2 Container](./c4-2-container.md) · **C4-3 Components** · [C4-4 Code](./c4-4-code-and-domain.md) · [Flussi & ADR](./flows-and-adr.md) · [Guida Studio](./study-guide.md) · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md) · [06 Angular](./study/06-angular-ddd-essentials.md)
 
 Il **Component Diagram** scende all'interno del container `Clean Shop API` per mostrare come i 4 Bounded Context sono organizzati in **layer concentrici** e come collaborano rispettando il **Dependency Inversion Principle (DIP)** e l'**Anti-Corruption Layer (ACL)**.
 
@@ -175,4 +175,43 @@ C4Component
 
 ---
 
-> Prossimo livello: [`c4-4-code-and-domain.md`](./c4-4-code-and-domain.md) — esplora il Class Diagram del dominio, le macchine a stati finiti e i pattern a livello di codice.
+## 4. Zoom sul Frontend Angular 19 (`frontend/src/app/`)
+
+Il frontend applica gli stessi 4 layer della Clean Architecture (Domain puro, Application con Port/Use Case/Signal Facade, Infrastructure con HTTP Adapter e Interceptor, Presentation con Standalone Components).
+
+```mermaid
+C4Component
+    title Component Diagram — Clean Shop Web (Angular 19 DDD + Signals)
+
+    Container_Boundary(web, "Clean Shop Web (frontend/src/app)") {
+        Component(shell, "App Shell & Shared UI", "Presentation", "AppComponent, TopBarComponent, HttpInspectorComponent, ToastContainerComponent")
+        Component(prodCtx, "Product Context", "Bounded Context", "CatalogPageComponent → ProductFacade → Load/Create/DeleteUseCase → PRODUCT_GATEWAY_PORT → HttpProductAdapter")
+        Component(custCtx, "Customer Context", "Bounded Context", "CustomersPageComponent → CustomerFacade → Load/Register/DeleteUseCase → CUSTOMER_GATEWAY_PORT → HttpCustomerAdapter")
+        Component(orderCtx, "Order & Cart Context", "Bounded Context", "OrdersPageComponent, CartDrawerComponent → OrderFacade, CartFacade → PlaceOrder/TransitionOrderUseCase → ORDER_GATEWAY_PORT → HttpOrderAdapter")
+        Component(payCtx, "Payment & Events Context", "Bounded Context", "EventsPageComponent → PaymentEventsFacade → CreatePayment/SimulateWebhookUseCase → PAYMENT_GATEWAY_PORT → HttpPaymentAdapter")
+        Component(sharedWeb, "Shared Kernel & HTTP Trace", "frontend/src/app/shared/", "Money, UniqueId, DomainError (Pure TS) + httpTraceInterceptor + HttpTraceStore")
+    }
+
+    Rel(shell, prodCtx, "Router /shop")
+    Rel(shell, orderCtx, "Router /manage/orders & CartDrawer")
+    Rel(shell, custCtx, "Router /manage/customers")
+    Rel(shell, payCtx, "Router /manage/events")
+    Rel(payCtx, orderCtx, "Ricarica ordini dopo Webhook Saga", "OrderFacade")
+    Rel(prodCtx, sharedWeb, "Usa Money, UniqueId e tracciamento HTTP")
+    Rel(custCtx, sharedWeb, "Usa UniqueId, DomainError e tracciamento HTTP")
+    Rel(orderCtx, sharedWeb, "Usa Money, UniqueId, DomainError e tracciamento HTTP")
+    Rel(payCtx, sharedWeb, "Usa Money, UniqueId e tracciamento HTTP")
+```
+
+### Binding `InjectionToken` del Frontend ([`frontend/src/app/app.config.ts`](../frontend/src/app/app.config.ts))
+
+| `InjectionToken` | Interfaccia Port | Adapter HTTP | File Sorgente |
+| :--- | :--- | :--- | :--- |
+| `PRODUCT_GATEWAY_PORT` | `ProductGatewayPort` | `HttpProductAdapter` | [`http-product.adapter.ts`](../frontend/src/app/product/infrastructure/http-product.adapter.ts) |
+| `CUSTOMER_GATEWAY_PORT` | `CustomerGatewayPort` | `HttpCustomerAdapter` | [`http-customer.adapter.ts`](../frontend/src/app/customer/infrastructure/http-customer.adapter.ts) |
+| `ORDER_GATEWAY_PORT` | `OrderGatewayPort` | `HttpOrderAdapter` | [`http-order.adapter.ts`](../frontend/src/app/order/infrastructure/http-order.adapter.ts) |
+| `PAYMENT_GATEWAY_PORT` | `PaymentGatewayPort` | `HttpPaymentAdapter` | [`http-payment.adapter.ts`](../frontend/src/app/payment/infrastructure/http-payment.adapter.ts) |
+
+---
+
+> Prossimo livello: [`c4-4-code-and-domain.md`](./c4-4-code-and-domain.md) — esplora il Class Diagram del dominio, le macchine a stati finiti e i pattern a livello di codice. Per la scheda dedicata ad Angular vedi [`study/06-angular-ddd-essentials.md`](./study/06-angular-ddd-essentials.md).

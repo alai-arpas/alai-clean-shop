@@ -1,6 +1,6 @@
 # 05 — Mappa Concetti → File del Repository & Laboratorio Guidato
 
-**Navigazione:** [Indice](../README.md) · [C4-1 Context](../c4-1-context.md) · [C4-2 Container](../c4-2-container.md) · [C4-3 Components](../c4-3-components.md) · [C4-4 Code](../c4-4-code-and-domain.md) · [Flussi & ADR](../flows-and-adr.md) · [Guida Studio](../study-guide.md) · [01 TS](./01-typescript-essentials.md) · [02 NestJS](./02-nestjs-essentials.md) · [03 DDD](./03-ddd-essentials.md) · [04 Clean Arch](./04-clean-architecture-essentials.md) · **05 Mappa & Lab**
+**Navigazione:** [Indice](../README.md) · [C4-1 Context](../c4-1-context.md) · [C4-2 Container](../c4-2-container.md) · [C4-3 Components](../c4-3-components.md) · [C4-4 Code](../c4-4-code-and-domain.md) · [Flussi & ADR](../flows-and-adr.md) · [Guida Studio](../study-guide.md) · [01 TS](./01-typescript-essentials.md) · [02 NestJS](./02-nestjs-essentials.md) · [03 DDD](./03-ddd-essentials.md) · [04 Clean Arch](./04-clean-architecture-essentials.md) · **05 Mappa & Lab** · [06 Angular](./06-angular-ddd-essentials.md)
 
 Questa guida raccoglie in un unico posto tutti i concetti architetturali discussi durante l'analisi del progetto, **collegando ogni singolo concetto al file esatto del repository** e tracciando passo-passo cosa succede nel codice quando usi il **Playground interattivo** sul branch `feat/json-mock-adapters`.
 
@@ -71,8 +71,8 @@ Su questo branch abbiamo sostituito **PostgreSQL**, **MongoDB**, **Stripe** e **
   * [`src/payment/infrastructure/adapters/mock-payment-gateway.adapter.ts`](../../src/payment/infrastructure/adapters/mock-payment-gateway.adapter.ts) — implementa `PaymentGatewayPort` (mock Stripe Checkout + webhook senza firma).
 * **File aggiornati nel Composition Root (NestJS Modules)**:
   * [`src/customers/customer.module.ts`](../../src/customers/customer.module.ts), [`src/product/product.module.ts`](../../src/product/product.module.ts), [`src/order/order.module.ts`](../../src/order/order.module.ts), [`src/payment/payment.module.ts`](../../src/payment/payment.module.ts).
-* **UI di test su `/`**:
-  * [`src/shared/presentation/playground.controller.ts`](../../src/shared/presentation/playground.controller.ts) e [`src/shared/presentation/playground.page.ts`](../../src/shared/presentation/playground.page.ts).
+* **UI Angular su `/` (servita da NestJS)**:
+  * [`src/shared/presentation/playground.controller.ts`](../../src/shared/presentation/playground.controller.ts) e [`frontend/src/app/app.component.ts`](../../frontend/src/app/app.component.ts) (vedi anche [06 Angular](./06-angular-ddd-essentials.md)).
 
 ---
 

@@ -33,5 +33,47 @@
     "subject": "Order Delivered",
     "message": "Your Clean Shop order dcf8a74d-1ac6-4a99-afd2-d05684418185 has been delivered.",
     "sentAt": "2026-11-28T19:19:58.265Z"
+  },
+  {
+    "recipientId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "recipientEmail": "mario.rossi@example.com",
+    "subject": "Order Confirmation",
+    "message": "Your Clean Shop order 005bd271-0c0d-4f84-8f53-00bda94bddaa has been confirmed. Thank you for your purchase!",
+    "sentAt": "2026-11-29T05:55:15.285Z"
+  },
+  {
+    "recipientId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "recipientEmail": "mario.rossi@example.com",
+    "subject": "Order Confirmation",
+    "message": "Your Clean Shop order 5393de8c-f42e-4a57-9e45-2e359422c6d4 has been confirmed. Thank you for your purchase!",
+    "sentAt": "2026-11-29T05:56:15.639Z"
+  },
+  {
+    "recipientId": "admin",
+    "recipientEmail": "admin@mock.local",
+    "subject": "Order Ready to Ship",
+    "message": "Order 5393de8c-f42e-4a57-9e45-2e359422c6d4 has been paid and is ready for shipment.\nShip to: Via Brera 28, Milano, MI 20121, IT",
+    "sentAt": "2026-11-29T05:56:45.108Z"
+  },
+  {
+    "recipientId": "fcd5f3fd-b0c7-422b-9e40-ae8ac23f158e",
+    "recipientEmail": "giulia.test@example.com",
+    "subject": "Welcome",
+    "message": "Welcome to Clean Shop, Giulia! Your account has been created.",
+    "sentAt": "2026-11-29T05:57:05.406Z"
+  },
+  {
+    "recipientId": "3be7f6e7-4ef5-49ec-bb6f-96390cec1537",
+    "recipientEmail": "mario.rossi@example.com",
+    "subject": "Order Confirmation",
+    "message": "Your Clean Shop order 8e17eed9-29e2-4d05-ac3a-6f35468f2a7e has been confirmed. Thank you for your purchase!",
+    "sentAt": "2026-11-29T06:00:08.984Z"
+  },
+  {
+    "recipientId": "1b20e3c4-11f7-457e-94e2-3032e2f0592b",
+    "recipientEmail": "elena.conti@example.com",
+    "subject": "Welcome",
+    "message": "Welcome to Clean Shop, Elena! Your account has been created.",
+    "sentAt": "2026-11-29T06:00:13.504Z"
   }
 ]

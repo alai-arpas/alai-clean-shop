@@ -1,6 +1,6 @@
 # 04 — Clean Architecture, Ports & Adapters e CQRS in Clean Shop
 
-**Navigazione:** [Indice](../README.md) · [C4-1 Context](../c4-1-context.md) · [C4-2 Container](../c4-2-container.md) · [C4-3 Components](../c4-3-components.md) · [C4-4 Code](../c4-4-code-and-domain.md) · [Flussi & ADR](../flows-and-adr.md) · [Guida Studio](../study-guide.md) · [01 TS](./01-typescript-essentials.md) · [02 NestJS](./02-nestjs-essentials.md) · [03 DDD](./03-ddd-essentials.md) · **04 Clean Arch** · [05 Mappa & Lab](./05-mappa-concetti-e-laboratorio.md)
+**Navigazione:** [Indice](../README.md) · [C4-1 Context](../c4-1-context.md) · [C4-2 Container](../c4-2-container.md) · [C4-3 Components](../c4-3-components.md) · [C4-4 Code](../c4-4-code-and-domain.md) · [Flussi & ADR](../flows-and-adr.md) · [Guida Studio](../study-guide.md) · [01 TS](./01-typescript-essentials.md) · [02 NestJS](./02-nestjs-essentials.md) · [03 DDD](./03-ddd-essentials.md) · **04 Clean Arch** · [05 Mappa & Lab](./05-mappa-concetti-e-laboratorio.md) · [06 Angular](./06-angular-ddd-essentials.md)
 
 Mentre il **DDD** ti dice *come modellare il business*, la **Clean Architecture** (e la sua gemella **Hexagonal Architecture / Ports & Adapters**) ti dice *come organizzare le cartelle e le dipendenze* affinché il business resti indipendente da framework, database e librerie esterne.
 

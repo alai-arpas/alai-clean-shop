@@ -2,7 +2,7 @@
   {
     "id": "8f8f39a1-a5ae-44dc-bb1f-a1757e6bebc1",
     "name": "Clean Architecture Book",
-    "description": "Hardcover",
+    "description": "Edizione rilegata con diagrammi pratici su Dependency Rule, Use Cases e confini di dominio.",
     "sku": "BOOK-001",
     "priceAmount": 4550,
     "priceCurrency": "EUR",
@@ -11,5 +11,31 @@
     "lowStockThreshold": 5,
     "createdAt": "2026-11-28T19:19:56.904Z",
     "updatedAt": "2026-11-28T19:19:56.904Z"
+  },
+  {
+    "id": "c7a41d80-6b4e-4b3b-9e12-1040c8a91f02",
+    "name": "Anodized 65% Mechanical Keyboard",
+    "description": "Telaio in alluminio anodizzato ardesia, switch tattili silenziosi e layout compatto per sessioni di sviluppo.",
+    "sku": "KEYB-065",
+    "priceAmount": 18900,
+    "priceCurrency": "EUR",
+    "stock": 8,
+    "isActive": true,
+    "lowStockThreshold": 3,
+    "createdAt": "2026-11-28T20:10:00.000Z",
+    "updatedAt": "2026-11-28T20:10:00.000Z"
+  },
+  {
+    "id": "d92f5b10-31c9-4e64-8c44-29b1a7e4f303",
+    "name": "Matte Ceramic Pour-Over Set",
+    "description": "Set artigianale in ceramica opaca per caffè filtro da scrivania, pensato per rituali di studio lenti.",
+    "sku": "DESK-012",
+    "priceAmount": 6800,
+    "priceCurrency": "EUR",
+    "stock": 4,
+    "isActive": true,
+    "lowStockThreshold": 5,
+    "createdAt": "2026-11-28T20:15:00.000Z",
+    "updatedAt": "2026-11-28T20:15:00.000Z"
   }
 ]

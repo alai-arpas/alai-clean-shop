@@ -1,8 +1,8 @@
 # C4 Livello 2 — Container Diagram & Data Model
 
-**Navigazione:** [Indice](./README.md) · [C4-1 Context](./c4-1-context.md) · **C4-2 Container** · [C4-3 Components](./c4-3-components.md) · [C4-4 Code](./c4-4-code-and-domain.md) · [Flussi & ADR](./flows-and-adr.md) · [Guida Studio](./study-guide.md) · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md)
+**Navigazione:** [Indice](./README.md) · [C4-1 Context](./c4-1-context.md) · **C4-2 Container** · [C4-3 Components](./c4-3-components.md) · [C4-4 Code](./c4-4-code-and-domain.md) · [Flussi & ADR](./flows-and-adr.md) · [Guida Studio](./study-guide.md) · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md) · [06 Angular](./study/06-angular-ddd-essentials.md)
 
-Il **Container Diagram** apre la scatola nera di Clean Shop e mostra le unità eseguibili/deployabili (processi applicativi e data store) definite dal codice e da [`docker-compose.yml`](../docker-compose.yml).
+Il **Container Diagram** apre la scatola nera di Clean Shop e mostra le unità eseguibili/deployabili (frontend SPA Angular, API NestJS e data store) definite dal codice e da [`docker-compose.yml`](../docker-compose.yml).
 
 ---
 
@@ -10,25 +10,29 @@ Il **Container Diagram** apre la scatola nera di Clean Shop e mostra le unità e
 
 ```mermaid
 C4Container
-    title Container Diagram — Clean Shop
+    title Container Diagram — Clean Shop (NestJS API + Angular 19 SPA)
 
-    Person(client, "Cliente / Admin", "Client HTTP (Frontend, Mobile, Postman/cURL)")
+    Person(client, "Cliente / Admin", "Browser (Desktop / iPad) o client HTTP (Postman/cURL)")
 
     System_Boundary(cleanShopBoundary, "Clean Shop System") {
-        Container(api, "Clean Shop API", "Node.js 22, NestJS 11, TypeScript, @nestjs/cqrs", "Monolite modulare con 4 Bounded Context (Customers, Product, Order, Payment). Espone REST API su 0.0.0.0:3000, orchestra CommandBus, QueryBus, EventBus e Saga in-process.")
+        Container(spa, "Clean Shop Web (Angular SPA)", "Angular 19, TypeScript, Signals, Tailwind CSS", "Applicazione Single Page strutturata a 4 Bounded Context DDD (Catalogo, Ordini FSM, Clienti, Eventi + HTTP Inspector). Servita come bundle statico da NestJS su /shop e /manage/*.")
+        Container(api, "Clean Shop API", "Node.js 22, NestJS 11, TypeScript, @nestjs/cqrs", "Monolite modulare con 4 Bounded Context (Customers, Product, Order, Payment). Espone REST API e serve la SPA Angular su 0.0.0.0:3000, orchestrando CommandBus, QueryBus, EventBus e Saga in-process.")
         ContainerDb(postgres, "PostgreSQL Database", "PostgreSQL + Drizzle ORM", "Database relazionale primario. Memorizza customers, products, orders, order_items e payments con integrità referenziale e transazioni ACID.")
-        ContainerDb(mongo, "MongoDB Database", "MongoDB (Driver nativo)", "Database documentale opzionale per la collection products. Attivabile a runtime impostando DATABASE=mongodb per dimostrare la sostituibilità degli adapter.")
+        ContainerDb(mongo, "MongoDB Database", "MongoDB (Driver nativo)", "Database documentale opzionale per la collection products (DATABASE=mongodb).")
+        ContainerDb(jsonStore, "JSON File Store (Mock Mode)", "File JSON locali (data/*.json)", "Persistenza locale zero-config attiva quando DATABASE=json o in assenza di DB esterni.")
     }
 
-    System_Ext(stripe, "Stripe API", "Gestione Checkout Sessions e Webhook firmati.")
-    System_Ext(smtp, "SMTP Server", "Invio email transazionali.")
+    System_Ext(stripe, "Stripe API", "Gestione Checkout Sessions e Webhook firmati (o MockPaymentGatewayAdapter).")
+    System_Ext(smtp, "SMTP Server", "Invio email transazionali (o JsonNotificationAdapter).")
 
-    Rel(client, api, "Chiama endpoint REST", "HTTP/JSON :3000")
+    Rel(client, spa, "Usa storefront, carrello, FSM ordini e HTTP Inspector", "HTTPS / Browser")
+    Rel(spa, api, "Invoca endpoint REST (/products, /customers, /orders, /payments, /playground/*)", "HTTP/JSON :3000")
     Rel(api, postgres, "Legge/scrive aggregati (Drizzle ORM + postgres.js)", "TCP :5432")
     Rel(api, mongo, "Legge/scrive collection products se DATABASE=mongodb", "TCP :27017")
+    Rel(api, jsonStore, "Legge/scrive file JSON in modalità locale/mock", "File I/O")
     Rel(api, stripe, "Crea sessioni checkout e verifica firme webhook", "HTTPS / Stripe SDK")
     Rel(stripe, api, "Notifica checkout.session.completed", "POST /payments/webhook")
-    Rel(api, smtp, "Invia email (fallback su Console se SMTP_HOST assente)", "SMTP / Nodemailer")
+    Rel(api, smtp, "Invia email (fallback su JsonNotificationAdapter / Console)", "SMTP / Nodemailer")
 ```
 
 ---
