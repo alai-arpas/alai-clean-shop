@@ -51,6 +51,15 @@ export class MarkdownRendererService {
 
           return `<pre class="study-pre"><code class="hljs language-${this.escapeHtml(language || 'text')}">${highlighted}</code></pre>`;
         },
+        link({ href, title, tokens }) {
+          const text = this.parser.parseInline(tokens);
+          const safeHref = href ?? '';
+          const titleAttr = title ? ` title="${title.replace(/"/g, '&quot;')}"` : '';
+          if (/^https?:\/\//i.test(safeHref)) {
+            return `<a href="${safeHref}"${titleAttr} target="_blank" rel="noopener noreferrer">${text} ↗</a>`;
+          }
+          return `<a href="${safeHref}"${titleAttr}>${text}</a>`;
+        },
       },
     });
 
@@ -58,7 +67,7 @@ export class MarkdownRendererService {
     return DOMPurify.sanitize(rawHtml, {
       FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'style', 'form'],
       ALLOW_UNKNOWN_PROTOCOLS: false,
-      ADD_ATTR: ['data-open-c4'],
+      ADD_ATTR: ['data-open-c4', 'target', 'rel'],
     });
   }
 

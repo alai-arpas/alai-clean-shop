@@ -95,7 +95,30 @@ import { SourceCodeDrawerComponent } from './source-code-drawer.component';
 
             <div>
               <h2 class="font-display text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Architettura C4 &amp; Percorso
+                Percorsi &amp; Doc Tecnici (08 → 10)
+              </h2>
+              <nav aria-label="Percorsi di apprendimento e risorse" class="mt-2 space-y-1">
+                @for (doc of facade.pathDocs; track doc.id) {
+                  <button
+                    type="button"
+                    (click)="facade.openDoc(doc.path)"
+                    class="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors cursor-pointer"
+                    [class.bg-teal-50]="facade.activeDocPath() === doc.path"
+                    [class.text-teal-900]="facade.activeDocPath() === doc.path"
+                    [class.font-semibold]="facade.activeDocPath() === doc.path"
+                    [class.text-slate-700]="facade.activeDocPath() !== doc.path"
+                    [class.hover:bg-white]="facade.activeDocPath() !== doc.path"
+                  >
+                    <span class="font-mono text-xs text-sky-700 mt-0.5 shrink-0">{{ doc.code }}</span>
+                    <span class="min-w-0 truncate">{{ doc.title }}</span>
+                  </button>
+                }
+              </nav>
+            </div>
+
+            <div>
+              <h2 class="font-display text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Architettura C4 &amp; Riferimenti
               </h2>
               <nav aria-label="Documenti C4" class="mt-2 space-y-1">
                 @for (doc of facade.architectureDocs; track doc.id) {

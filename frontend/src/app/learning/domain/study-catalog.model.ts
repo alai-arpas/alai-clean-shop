@@ -1,4 +1,4 @@
-export type StudyCategory = 'essentials' | 'architecture';
+export type StudyCategory = 'essentials' | 'paths' | 'architecture';
 
 export interface StudyDocEntry {
   readonly id: string;
@@ -65,6 +65,30 @@ export const STUDY_DOC_CATALOG: readonly StudyDocEntry[] = [
     summary: 'Architettura del contesto learning, ciclo autonomo e ruolo di Gemini, AI Studio e Antigravity.',
     path: 'docs/study/07-come-e-nata-la-guida-e-workflow-ai.md',
     category: 'essentials',
+  },
+  {
+    id: '08-path-ddd',
+    code: '08',
+    title: 'Percorso Pratico (L1 → L4)',
+    summary: '4 livelli di esercizi pratici progressivi su DDD, Clean Arch, DI e Saga.',
+    path: 'docs/study/08-percorso-pratico-ddd-clean-arch.md',
+    category: 'paths',
+  },
+  {
+    id: '09-path-fullstack',
+    code: '09',
+    title: 'Percorso Full-Stack TS',
+    summary: 'Roadmap in 4 moduli NestJS ↔ Angular + checklist di code review.',
+    path: 'docs/study/09-percorso-angular-nestjs-full-stack.md',
+    category: 'paths',
+  },
+  {
+    id: '10-official-docs',
+    code: '10',
+    title: 'Doc Tecnici Ufficiali',
+    summary: 'Indice link ufficiali: TypeScript, Angular, NestJS, DDD, C4, Gemini & Antigravity.',
+    path: 'docs/study/10-risorse-e-documentazione-ufficiale.md',
+    category: 'paths',
   },
   {
     id: 'guide',

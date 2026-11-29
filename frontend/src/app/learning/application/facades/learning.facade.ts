@@ -27,6 +27,7 @@ export class LearningFacade {
   readonly diagrams = C4_DIAGRAMS;
   readonly catalog = STUDY_DOC_CATALOG;
   readonly essentialDocs = STUDY_DOC_CATALOG.filter((d) => d.category === 'essentials');
+  readonly pathDocs = STUDY_DOC_CATALOG.filter((d) => d.category === 'paths');
   readonly architectureDocs = STUDY_DOC_CATALOG.filter((d) => d.category === 'architecture');
 
   private readonly _mode = signal<LearningMode>('c4');

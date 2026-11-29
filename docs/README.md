@@ -1,6 +1,6 @@
 # Clean Shop — Documentazione Architetturale (Modello C4)
 
-**Navigazione:** **Indice** · [C4-1 Context](./c4-1-context.md) · [C4-2 Container](./c4-2-container.md) · [C4-3 Components](./c4-3-components.md) · [C4-4 Code](./c4-4-code-and-domain.md) · [Flussi & ADR](./flows-and-adr.md) · [Guida Studio](./study-guide.md) · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md) · [06 Angular](./study/06-angular-ddd-essentials.md) · [07 Meta-Guida & AI](./study/07-come-e-nata-la-guida-e-workflow-ai.md)
+**Navigazione:** **Indice** · [C4-1 Context](./c4-1-context.md) · [C4-2 Container](./c4-2-container.md) · [C4-3 Components](./c4-3-components.md) · [C4-4 Code](./c4-4-code-and-domain.md) · [Flussi & ADR](./flows-and-adr.md) · [Guida Studio](./study-guide.md) · [01 TS](./study/01-typescript-essentials.md) · [02 NestJS](./study/02-nestjs-essentials.md) · [03 DDD](./study/03-ddd-essentials.md) · [04 Clean Arch](./study/04-clean-architecture-essentials.md) · [05 Mappa & Lab](./study/05-mappa-concetti-e-laboratorio.md) · [06 Angular](./study/06-angular-ddd-essentials.md) · [07 Meta-Guida & AI](./study/07-come-e-nata-la-guida-e-workflow-ai.md) · [08 Percorso Pratico](./study/08-percorso-pratico-ddd-clean-arch.md) · [09 Percorso Full-Stack](./study/09-percorso-angular-nestjs-full-stack.md) · [10 Doc Ufficiali](./study/10-risorse-e-documentazione-ufficiale.md)
 
 Benvenuto nella documentazione tecnica di **Clean Shop**, un'applicazione e-commerce full-stack composta da un backend **NestJS** e da una SPA **Angular 19** (`frontend/`), entrambi progettati con **Clean Architecture (Hexagonal / Ports & Adapters)**, **Domain-Driven Design (DDD)**, **CQRS** e orchestrazione **Event-Driven (Saga)**.
 
@@ -32,6 +32,9 @@ Guide sintetiche con **solo le basi necessarie** per capire il codice del reposi
 | **Mappa Concetti & Laboratorio** | [`study/05-mappa-concetti-e-laboratorio.md`](./study/05-mappa-concetti-e-laboratorio.md) | Tabella completa **Concetto → File nel repo**, prova pratica del branch JSON/mock ed esperimenti guidati. |
 | **Angular 19 + DDD Frontend** | [`study/06-angular-ddd-essentials.md`](./study/06-angular-ddd-essentials.md) | Confronto speculare NestJS ↔ Angular, Standalone Components, Signals, Facade + Use Cases, `InjectionToken` e `HttpInterceptorFn`. |
 | **Come è Nata la Guida & AI** | [`study/07-come-e-nata-la-guida-e-workflow-ai.md`](./study/07-come-e-nata-la-guida-e-workflow-ai.md) | Architettura del Bounded Context `learning`, ciclo di sviluppo quasi autonomo e ruolo di Gemini, Google AI Studio e Antigravity in questo progetto. |
+| **Percorso Pratico (Livelli 1 → 4)** | [`study/08-percorso-pratico-ddd-clean-arch.md`](./study/08-percorso-pratico-ddd-clean-arch.md) | 4 laboratori progressivi (HTTP Inspector, modifica 4-layer, Dependency Inversion, feature cross-context Event-Driven). |
+| **Percorso Full-Stack TypeScript** | [`study/09-percorso-angular-nestjs-full-stack.md`](./study/09-percorso-angular-nestjs-full-stack.md) | Roadmap in 4 moduli NestJS ↔ Angular (TypeScript strict, CQRS vs Signals, testing, checklist code review). |
+| **Risorse & Doc Tecnici Ufficiali** | [`study/10-risorse-e-documentazione-ufficiale.md`](./study/10-risorse-e-documentazione-ufficiale.md) | Link ufficiali a TypeScript, Angular 19, NestJS, Drizzle, DDD/C4, Playwright, OWASP, Gemini, Google AI Studio e Antigravity. |
 
 ---
 
